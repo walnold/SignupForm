@@ -1,5 +1,201 @@
-*{
-    padding: 0;
-    margin: 0;
-    
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+p {
+  font-size: 1.2rem;
+}
+
+.login-page {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+.left-div {
+  display: flex;
+  /* flex: 1; */
+  overflow: hidden;
+  height: 100vh;
+  width: 40%;
+  align-items: center;
+  background: linear-gradient(
+    90deg,
+    /* rgb(188, 188, 255), */ rgba(29, 254, 254, 0.9),
+    rgba(240, 237, 240, 0.6)
+  );
+  outline: transparent;
+  border: transparent;
+}
+
+.left-div img {
+  width: 35rem;
+  height: 30rem;
+}
+
+.right-div {
+  display: flex;
+  padding: 2rem;
+  flex-direction: column;
+  align-items: center;
+  width: 60%;
+  gap: 4rem;
+  background-color: rgba(240, 237, 240, 0.6);
+}
+
+form {
+  padding: 0.4rem;
+  border-radius: 0.8rem;
+  background: linear-gradient(180deg, rgba(5, 5, 5, 0.168), grey);
+  /* height: 50vh; */
+  display: flex;
+  flex-direction: column;
+  /* justify-content: center; */
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-weight: 800;
+}
+
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.input-group input {
+  height: 50px;
+  width: 300px;
+  padding: 0.5rem;
+  outline: transparent;
+  border: transparent;
+  border-radius: 0.5rem;
+  transition: 0.2s ease;
+  pointer-events: none;
+  color: rgb(7, 119, 119);
+}
+
+.input-group label {
+  position: absolute;
+  top: 15px;
+  left: 6px;
+  transition: all ease 0.4s;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+  top: -10px;
+}
+
+input:valid {
+  outline: green;
+}
+
+input:invalid {
+  border: red 1px solid;
+}
+
+.btn {
+  background-color: aqua;
+  padding: 1rem;
+  border-radius: 0.8rem;
+  border: transparent;
+}
+
+form + p {
+  font-size: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .login-page {
+    flex-direction: column;
+    background-image: url("lock.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+
+  .left-div {
+    display: none;
+  }
+
+  form {
+    margin-bottom: 2px;
+  }
+
+  .right-div {
+    padding: 10px;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .right-div form {
+    width: 98%;
+  }
+
+  .form-row {
+    flex-direction: column;
+    padding: 2px;
+  }
+
+  .input-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+  p {
+    font-size: 18px;
+    /* margin-top: 2px; */
+    text-align: center;
+  }
+
+  .input-group label {
+    left: 1.8rem;
+  }
+
+  .input-group input {
+    width: 90%;
+  }
+
+  button {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  form + p {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .right-div {
+    width: 70vw;
+  }
+
+  .left-div img {
+    width: 21rem;
+    height: 21rem;
+  }
+
+  button {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50%;
+  }
 }
